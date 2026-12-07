@@ -1,10 +1,21 @@
 # Entornos virtuales
 venv/
 env/
+.venv/
 
 # Variables de entorno
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+.pgpass
+pgpass.conf
 
 # Archivos de caché de Python
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Fotografías locales y operaciones pendientes de HU-005
+storage/
