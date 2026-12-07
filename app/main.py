@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -132,7 +133,17 @@ def create_app(config: Settings | None = None) -> FastAPI:
         return schema
 
     application.openapi = openapi_with_menu_examples
+    
+    @application.get("/health", tags=["Health"])
+    def health_check():
+        return {
+            "status": "ok",
+            "service": "mitbol-menu-api",
+            "version": application.version,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
     return application
 
 
 app = create_app()
+
